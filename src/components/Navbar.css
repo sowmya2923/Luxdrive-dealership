@@ -1,0 +1,4 @@
+.nav-hover:hover, .nav-link:hover, .dropdown-item:hover {
+  color:red !important;
+  transition: .3s;
+}
