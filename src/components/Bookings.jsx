@@ -24,7 +24,7 @@ export default function Bookings() {
       ) : (
         <div className="table-responsive shadow p-3 rounded" 
           style={{
-            backgroundImage: `url("http://www.solidbackgrounds.com/images/2880x1800/2880x1800-light-gray-solid-color-background.jpg")`,
+            backgroundImage: `url("https://img.freepik.com/free-vector/elegant-business-background-with-white-lines_1361-3951.jpg")`,
             backgroundSize: "cover",
             backgroundPosition: "center"
           }}

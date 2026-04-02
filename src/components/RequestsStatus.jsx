@@ -124,7 +124,7 @@ export default function RequestsStatus() {
           background-attachment: fixed;
         }
         .request-table {
-          background-image: url("https://img.freepik.com/free-vector/elegant-business-background-with-white-lines_1361-3951.jpg?semt=ais_hybrid&w=740&q=80");
+          background-image: url("https://img.freepik.com/free-vector/elegant-business-background-with-white-lines_1361-3951.jpg");
           background-size: cover;
           backdrop-filter: blur(4px);
           border-radius: 12px;

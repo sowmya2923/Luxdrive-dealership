@@ -117,7 +117,7 @@ export default function BookingHistory() {
         }
 
         .history-card {
-          background-image: url("https://img.freepik.com/free-vector/elegant-business-background-with-white-lines_1361-3951.jpg?semt=ais_hybrid&w=740&q=80");
+          background-image: url("https://img.freepik.com/free-vector/elegant-business-background-with-white-lines_1361-3951.jpg");
           background-size: cover;
           background-position: center;
           backdrop-filter: blur(8px);

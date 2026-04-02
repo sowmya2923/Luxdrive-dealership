@@ -10,13 +10,24 @@ export default function LoginAdmin({ setRole }) {
 
   const loginAdmin = (e) => {
     e.preventDefault();
-    signInWithEmailAndPassword(auth, form.email, form.passkey)
+    const cleanEmail = form.email.trim();
+    const cleanPasskey = form.passkey.trim();
+
+    signInWithEmailAndPassword(auth, cleanEmail, cleanPasskey)
       .then(() => {
         Swal.fire("Admin Logged In!", "", "success");
         setRole("admin");
+        localStorage.setItem("role", "admin");
+        localStorage.setItem("useremail", cleanEmail);
         navigate("/dashboard");
       })
-      .catch(err => Swal.fire("Login Failed", err.message, "error"));
+      .catch(err => {
+        let errorMessage = "Invalid admin credentials. Please try again.";
+        if (err.code === "auth/invalid-email" || err.code === "auth/user-not-found" || err.code === "auth/wrong-password" || err.code === "auth/invalid-credential") {
+          errorMessage = "Incorrect email or passkey.";
+        }
+        Swal.fire("Login Failed", errorMessage, "error");
+      });
   };
 
   return (
@@ -28,6 +39,7 @@ export default function LoginAdmin({ setRole }) {
           <input
             className="form-control mb-3"
             placeholder="Email"
+            value={form.email}
             onChange={e => setForm({ ...form, email: e.target.value })}
             required
           />
@@ -36,6 +48,7 @@ export default function LoginAdmin({ setRole }) {
             className="form-control mb-3"
             placeholder="Passkey"
             type="password"
+            value={form.passkey}
             onChange={e => setForm({ ...form, passkey: e.target.value })}
             required
           />
@@ -44,7 +57,6 @@ export default function LoginAdmin({ setRole }) {
         </form>
       </div>
 
-      {/* 🎨 SAME STYLING AS HOME PAGE */}
       <style>{`
         .admin-login-container {
           height: 100vh;
@@ -56,13 +68,12 @@ export default function LoginAdmin({ setRole }) {
         }
 
         .admin-login-card {
-          width: 420px;
-          background-image: url("https://img.freepik.com/free-vector/elegant-business-background-with-white-lines_1361-3951.jpg?semt=ais_hybrid&w=740&q=80");
-          background-size: cover;
-          background-position: center;
+          max-width: 420px;
+          width: 90%;
+          background: rgba(255, 255, 255, 0.9);
+          backdrop-filter: blur(12px);
           border-radius: 14px;
-          backdrop-filter: blur(10px);
-          border: 1px solid rgba(255,255,255,0.35);
+          border: 1px solid rgba(0,0,0,0.1);
         }
 
         .admin-login-btn {
@@ -71,10 +82,12 @@ export default function LoginAdmin({ setRole }) {
           font-weight: 600;
           border-radius: 10px;
           padding: 10px;
+          transition: all 0.3s ease;
         }
 
         .admin-login-btn:hover {
           background-color: #043b2c;
+          transform: translateY(-2px);
         }
       `}</style>
     </div>

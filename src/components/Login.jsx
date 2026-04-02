@@ -9,11 +9,18 @@ export default function Login() {
         <h2 className="fw-bold text-center mb-3" style={{letterSpacing:"2px"}}>
           Select Login Type
         </h2>
-        <p className="text-center text-muted mb-4">Continue as Admin or User</p>
+        <p className="text-center text-muted mb-4">Continue as Dealer or Buyer</p>
 
         <div className="d-grid gap-3">
-          <Link to="/login-admin" className="btn select-btn">Admin Login</Link>
-          <Link to="/login-user" className="btn select-btn">User Login</Link>
+          <Link to="/login-admin" className="btn select-btn">Dealer Login</Link>
+          <Link to="/login-user" className="btn select-btn">Buyer Login</Link>
+        </div>
+
+        <div className="mt-4 pt-3 border-top">
+          <p className="text-muted small mb-2">New to LuxDrive?</p>
+          <Link to="/register-user" className="btn btn-outline-dark w-100 fw-semibold">
+            Create an Account
+          </Link>
         </div>
 
       </div>
@@ -29,8 +36,9 @@ export default function Login() {
         }
 
         .login-select-card {
-          width: 420px;
-          background-image: url("https://img.freepik.com/free-vector/elegant-business-background-with-white-lines_1361-3951.jpg?semt=ais_hybrid&w=740&q=80");
+          max-width: 420px;
+          width: 90%;
+          background-image: url("https://img.freepik.com/free-vector/elegant-business-background-with-white-lines_1361-3951.jpg");
           background-size: cover;
           background-position: center;
           border-radius: 14px;

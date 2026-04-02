@@ -33,6 +33,14 @@ export default function Enquiries() {
       createdAt: new Date().toLocaleString()
     });
 
+    // Notify Admin
+    await addDoc(collection(db, "notifications"), {
+      userEmail: "admin",
+      message: `New enquiry from ${userEmail}`,
+      createdAt: new Date().toLocaleString(),
+      read: false
+    });
+
     setQuestion("");
   };
 

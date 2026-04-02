@@ -121,7 +121,7 @@ export default function Editcars() {
         }
 
         .edit-card {
-          background-image: url("http://www.solidbackgrounds.com/images/2880x1800/2880x1800-light-gray-solid-color-background.jpg");
+          background-image: url("https://img.freepik.com/free-vector/elegant-business-background-with-white-lines_1361-3951.jpg");
           background-size: cover;
           background-position: center;
           border-radius: 14px;

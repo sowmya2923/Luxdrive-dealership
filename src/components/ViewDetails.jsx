@@ -7,6 +7,7 @@ import { doc, getDoc, addDoc, collection } from "firebase/firestore";
 const ViewDetails = () => {
   const { id } = useParams();
   const [car, setCar] = useState(null);
+  const [isZoomed, setIsZoomed] = useState(false);
 
   const userName = localStorage.getItem("username") || "Guest";
   const userEmail = localStorage.getItem("useremail") || "unknown@gmail.com";
@@ -31,6 +32,15 @@ const ViewDetails = () => {
       status: "pending",
       date: new Date().toLocaleDateString()
     });
+
+    // Notify Admin
+    await addDoc(collection(db, "notifications"), {
+      userEmail: "admin",
+      message: `${userName} sent a request to buy ${car.brand} ${car.model}`,
+      createdAt: new Date().toLocaleString(),
+      read: false
+    });
+
     alert("Request Sent to Admin! 🚗");
   };
 
@@ -46,6 +56,8 @@ const ViewDetails = () => {
             src={car.image}
             alt={car.model}
             className="img-fluid rounded shadow car-img"
+            style={{ cursor: "zoom-in" }}
+            onClick={() => setIsZoomed(true)}
           />
         </div>
 
@@ -88,7 +100,13 @@ const ViewDetails = () => {
         </button>
       </div>
 
-
+      {/* ZOOM MODAL */}
+      {isZoomed && (
+        <div className="zoom-modal" onClick={() => setIsZoomed(false)}>
+          <span className="close-zoom">&times;</span>
+          <img className="zoomed-img" src={car.image} alt="Zoomed Car" />
+        </div>
+      )}
 
       {/* ================= STYLING SECTION ================= */}
       <style>{`
@@ -100,7 +118,7 @@ const ViewDetails = () => {
         }
 
         .details-box {
-          background: url("http://www.solidbackgrounds.com/images/2880x1800/2880x1800-light-gray-solid-color-background.jpg");
+          background: url("https://img.freepik.com/free-vector/elegant-business-background-with-white-lines_1361-3951.jpg");
           background-size: cover;
           border-radius: 15px;
           padding: 25px;
@@ -154,6 +172,46 @@ const ViewDetails = () => {
 
         .buy-btn:hover {
           background-color: #043b2c !important;
+        }
+
+        /* ZOOM MODAL STYLES */
+        .zoom-modal {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          position: fixed;
+          z-index: 1050;
+          left: 0;
+          top: 0;
+          width: 100%;
+          height: 100%;
+          background-color: rgba(0, 0, 0, 0.85);
+          backdrop-filter: blur(5px);
+          overflow: hidden;
+          cursor: zoom-out;
+        }
+
+        .close-zoom {
+          position: absolute;
+          top: 20px;
+          right: 35px;
+          color: #f1f1f1;
+          font-size: 40px;
+          font-weight: bold;
+          cursor: pointer;
+        }
+
+        .zoomed-img {
+          max-width: 90%;
+          max-height: 90%;
+          border-radius: 12px;
+          box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+          animation: zoomAnim 0.3s ease-in-out;
+        }
+
+        @keyframes zoomAnim {
+          from { transform: scale(0.7); opacity: 0; }
+          to { transform: scale(1); opacity: 1; }
         }
       `}</style>
     </div>

@@ -14,16 +14,24 @@ export default function ModelsPage() {
   const userEmail = localStorage.getItem("useremail") || "unknown@gmail.com";
 
   const fetchCars = async () => {
-    const snap = await getDocs(collection(db, "cars"));
-    const filtered = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }))
-      .filter(c => c.brand?.toLowerCase().includes(brand.toLowerCase().trim()));
-    setCars(filtered);
+    try {
+      const snap = await getDocs(collection(db, "cars"));
+      const filtered = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }))
+        .filter(c => c.brand?.toLowerCase().includes(brand.toLowerCase().trim()));
+      setCars(filtered);
+    } catch (err) {
+      console.warn("Could not fetch cars:", err.message);
+    }
   };
 
   const fetchRequests = async () => {
-    const q = query(collection(db, "carRequests"), where("userEmail", "==", userEmail));
-    const snap = await getDocs(q);
-    setRequests(snap.docs.map(d => ({ requestId: d.id, ...d.data() })));
+    try {
+      const q = query(collection(db, "carRequests"), where("userEmail", "==", userEmail));
+      const snap = await getDocs(q);
+      setRequests(snap.docs.map(d => ({ requestId: d.id, ...d.data() })));
+    } catch (err) {
+      console.warn("Could not fetch requests:", err.message);
+    }
   };
 
   useEffect(() => {
@@ -116,7 +124,7 @@ export default function ModelsPage() {
 
         /* 🖼 Card Background */
         .car-card {
-          background-image: url("http://www.solidbackgrounds.com/images/2880x1800/2880x1800-light-gray-solid-color-background.jpg");
+          background-image: url("https://img.freepik.com/free-vector/elegant-business-background-with-white-lines_1361-3951.jpg");
           background-size: cover;
           background-position: center;
           border-radius: 12px;

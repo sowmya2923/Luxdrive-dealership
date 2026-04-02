@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./components/Home";
 import UserRegister from "./components/UserRegister";
@@ -9,6 +9,8 @@ import Support from "./components/Support.jsx";
 import LoginAdmin from "./components/LoginAdmin.jsx";
 import Addcars from "./components/Addcars.jsx";
 import Dashboard from "./components/Dashboard.jsx";
+import BuyerDashboard from "./components/BuyerDashboard.jsx";
+import DealerDashboard from "./components/DealerDashboard.jsx";
 import Deletecars from "./components/Deletecars.jsx";
 import ViewDetails from "./components/ViewDetails.jsx";
 import Editcars from "./components/Editcars.jsx";
@@ -20,10 +22,20 @@ import PurchaseHistory from "./components/BookingHistory.jsx";
 import Login from "./components/Login.jsx";
 import SalesEnquiries from "./components/SalesEnquiries.jsx";
 import Enquiries from "./components/Enquiries.jsx";
+import Notifications from "./components/Notifications.jsx";
 
 export default function App() {
 
-  const [role, setRole] = useState(null);
+  const [role, setRole] = useState(localStorage.getItem("role") || null);
+
+  useEffect(() => {
+    // Synchronize storage if the role changes in memory
+    if (role) {
+      localStorage.setItem("role", role);
+    } else {
+      localStorage.removeItem("role");
+    }
+  }, [role]);
 
   return (
     <Router>
@@ -32,10 +44,21 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
 
+        {/* Dashboards with Protected Routing */}
+        <Route 
+          path="/dashboard" 
+          element={role === "admin" ? <Dashboard /> : <Navigate to="/login" />} 
+        />
+        <Route 
+          path="/buyer-dashboard" 
+          element={role === "buyer" ? <BuyerDashboard /> : <Navigate to="/login" />} 
+        />
+        <Route 
+          path="/dealer-dashboard" 
+          element={role === "dealer" ? <DealerDashboard /> : <Navigate to="/login" />} 
+        />
 
-        <Route path="/dashboard" element={<Dashboard />} />
-
-        <Route path="/register-user" element={<UserRegister setRole={() => setRole("user")} />} />
+        <Route path="/register-user" element={<UserRegister setRole={setRole} />} />
         <Route path="/support" element={<Support />} />
 
         <Route path="/addcars" element={<Addcars />} />
@@ -43,13 +66,11 @@ export default function App() {
         <Route path="/edit/:id" element={<Editcars />} />
         <Route path="/deletecars" element={<Deletecars />} />
 
-         <Route path="/enquiries" element={<Enquiries />} />
+        <Route path="/enquiries" element={<Enquiries />} />
 
-        {/* 🔥 Current Stock Route */}
         <Route path="/BookingHistory" element={<PurchaseHistory />} />
         <Route path="/currentstock" element={<CurrentStocks />} />
         <Route path="/sales-enquiries" element={<SalesEnquiries role={role} />} />
-
 
         <Route path="/models/:brand" element={<ModelsPage />} />
         <Route path="/requests-status" element={<RequestsStatus />} />
@@ -57,6 +78,7 @@ export default function App() {
         <Route path="/bookings" element={<Bookings />} />
 
         <Route path="/contact" element={<ContactUs />} />
+        <Route path="/notifications" element={<Notifications role={role} />} />
 
         <Route path="/login" element={<Login />} />
         <Route path="/login-admin" element={<LoginAdmin setRole={setRole} />} />
